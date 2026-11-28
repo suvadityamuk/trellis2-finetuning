@@ -82,8 +82,9 @@ def resume_from_hub(api: HfApi, repo: str, folder: str, out_dir: str) -> None:
     """Pull the newest adapter-<step>.safetensors in repo/folder so finetune_lora resumes from it."""
     if not api.repo_exists(repo):
         return
-    steps = [(int(m.group(1)), f) for f in api.list_repo_files(repo)
-             if (m := re.fullmatch(rf"{re.escape(folder)}/adapter-(\d+)\.safetensors", f))]
+    folder = folder.strip("/")
+    pattern = rf"{re.escape(folder)}/adapter-(\d+)\.safetensors" if folder else r"adapter-(\d+)\.safetensors"
+    steps = [(int(m.group(1)), f) for f in api.list_repo_files(repo) if (m := re.fullmatch(pattern, f))]
     if steps:
         step, path = max(steps)
         shutil.copy(hf_hub_download(repo, path), os.path.join(out_dir, f"adapter-{step}.safetensors"))
