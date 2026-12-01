@@ -33,4 +33,4 @@ Needs an NVIDIA GPU with the CUDA extensions in the prebuilt image; on a Mac or 
 - [TRELLIS.2 everywhere collection](https://huggingface.co/collections/hugging-3d/trellis2-everywhere-6b062cf7d5ae3eca49def35b): every related model, dataset and Space
 - [GSO, Smithsonian and NASA latents](https://huggingface.co/datasets/hugging-3d/gso-trellis2-latents): larger preprocessed datasets in hugging-3d
 - [diffusers-3d](https://github.com/suvadityamuk/diffusers-3d): TRELLIS.2 as a diffusers-style pipeline
-- Native ports: [CUDA C++](https://github.com/suvadityamuk/trellis2-cuda), [Metal](https://github.com/suvadityamuk/trellis2-metal), [ROCm](https://github.com/suvadityamuk/trellis2-rocm)
+- Native ports: [CUDA C++](https://github.com/suvadityamuk/trellis2-cuda), [Metal](https://github.com/suvadityamuk/trellis2-metal), [ROCm](https://github.com/suvadityamuk/trellis2-rocm), [TPU (TorchTPU)](https://github.com/suvadityamuk/trellis2-torchtpu)
